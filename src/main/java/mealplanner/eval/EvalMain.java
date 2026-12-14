@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -35,33 +36,9 @@ public final class EvalMain {
             AppConfig config = AppConfig.fromEnvironment();
             config.dbPath = dbFile.toString();
             AppContext context = AppContext.create(config, UiMode.CLI);
-            EvalAgent agent = new EvalAgent(context.facade());
             try (BufferedReader input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = input.readLine()) != null) {
-                    JsonNode request = mapper.readTree(line);
-                    JsonNode id = request.get("id");
-                    if (id == null || !request.hasNonNull("input")) {
-                        throw new IllegalArgumentException("Input line must include id and input");
-                    }
-                    String answer;
-                    try {
-                        answer = agent.answer(request.path("input").asText());
-                    } catch (Exception agentError) {
-                        System.err.println("Evaluation input failed: " + agentError.getClass().getSimpleName());
-                        answer = "Sorry, I could not answer that request.";
-                    }
-                    ObjectNode response = mapper.createObjectNode();
-                    response.set("id", id);
-                    response.put("output", answer);
-                    response.put("telemetry_export_ok", false);
-                    jsonOut.println(mapper.writeValueAsString(response));
-                    jsonOut.flush();
-                    if (jsonOut.checkError()) throw new IllegalStateException("Response pipe closed");
-                }
+                return runSession(input, jsonOut, context);
             }
-            jsonOut.flush();
-            return 0;
         } catch (Exception error) {
             System.err.println("Evaluation failed: " + error.getClass().getSimpleName());
             return 1;
@@ -76,5 +53,37 @@ public final class EvalMain {
                 }
             }
         }
+    }
+
+    /** Package-private protocol seam for tests using a fake-backed application context. */
+    static int runSession(Reader input, PrintStream jsonOut, AppContext context) throws java.io.IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        EvalAgent agent = new EvalAgent(context.facade());
+        BufferedReader lines = input instanceof BufferedReader buffered ? buffered : new BufferedReader(input);
+        String line;
+        while ((line = lines.readLine()) != null) {
+            JsonNode request = mapper.readTree(line);
+            JsonNode id = request.get("id");
+            if (id == null || !request.hasNonNull("input")) {
+                throw new IllegalArgumentException("Input line must include id and input");
+            }
+            String answer;
+            try {
+                answer = agent.answer(request.path("input").asText());
+            } catch (Exception agentError) {
+                System.err.println("Evaluation input failed: " + agentError.getClass().getSimpleName());
+                answer = "Sorry, I could not answer that request.";
+            }
+            ObjectNode response = mapper.createObjectNode();
+            response.set("id", id);
+            response.put("output", answer);
+            response.put("telemetry_export_ok", false);
+            jsonOut.println(mapper.writeValueAsString(response));
+            jsonOut.flush();
+            if (jsonOut.checkError()) throw new IllegalStateException("Response pipe closed");
+        }
+        jsonOut.flush();
+        if (jsonOut.checkError()) throw new IllegalStateException("Response pipe closed");
+        return 0;
     }
 }

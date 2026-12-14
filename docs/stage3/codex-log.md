@@ -17,11 +17,8 @@
 
 ## 2. Adding the --eval-session entry point
 **Prompt:** Add a KUMA evaluation mode following kuma/java-example/EvalMain.java and READ-ME-FIRST.txt section 2 (route --eval-session from AgentMain to a new EvalMain; keep stdout for JSON and redirect System.out to stderr; one AppContext with a temporary SQLite DB outside the loop; EvalAgent that sends recipe requests to the recommender and other questions to the Diet Guide, keeping the last 6 messages; one JSON reply per input with the same id; exit 0 on EOF).
-
 **Codex change:** New mealplanner.eval.EvalMain and EvalAgent. AgentMain.main checks --eval-session first; new AgentMain.isRecipeRequest() reuses the existing RECIPE_WORDS list.
-
 **How I checked:** Read the diff. stdout is saved before System.setOut(System.err); AppContext and EvalAgent are created once before the while loop; temp DB (Files.createTempFile) is deleted at the end; each reply copies the request id and is flushed; no API key is printed; existing Agent.jar options are unchanged.
-
 **What I changed:** One error in one input stopped the whole session (exit 1). I asked Codex to catch errors per input and reply "Sorry, I could not answer that request." so the session continues. Exit 1 is now only for invalid JSON or a closed output pipe.
 
 ## 3. Running my agent in the KUMA Docker image
@@ -29,3 +26,11 @@
 **Codex change:** One line: FROM eclipse-temurin:17-jre-jammy -> FROM eclipse-temurin:21-jre-jammy.
 **How I verified:** Copied target/Agent.jar to kuma/my-agent.jar, rebuilt the image, ran preflight.py with 3 of my own questions (including a follow-up) and my Claude key from an environment variable. Result: "Preflight: execution PASS; 3 Inputs in one Java session" (docs/stage3/preflight-1.txt).
 **Known limitation:** No OpenTelemetry tracing, so capture notes say model and tool observations are missing. Evidence is answer-only.
+
+## 4. JUnit tests
+**Prompt 1:** Add JUnit 5 (junit-jupiter 5.11.x) and maven-surefire-plugin 3.5.x so mvn test runs tests in src/test/java; keep the existing main()-based check programs compiling.
+**Codex change:** pom.xml: junit-jupiter 5.11.4 (test scope), maven-surefire-plugin 3.5.2, maven-compiler-plugin pinned to 3.13.0 so Java test compilation works next to the Kotlin plugin.
+**Prompt 2:** Tests for domain and service classes (Quantity, UnitConverter, NutritionGoal, DietaryRestriction, UserProfile, Recipe, ShoppingNeedsCalculator, ShoppingDraftValidator): normal, boundary, invalid input and errors; no production changes.
+**Prompt 3:** Tests for ResponseParser, ToolManager, DietGuideChat (fake LLMClient, history, offline reply), CliArgs, AppConfig, PantryService with real SQLite in @TempDir, and the EvalMain JSON-lines protocol.
+**Codex production change:** Added package-private EvalMain.runSession(Reader, PrintStream, AppContext) so the protocol test can use a fake LLM; main() behaviour unchanged.
+**How I checked:** Read the tests: each has real asserts, no real Claude or network calls (fake LLMClient), database tests use @TempDir. mvn test: Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS (docs/stage3/test-results.txt). No production bugs were found by the tests.
