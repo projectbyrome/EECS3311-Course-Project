@@ -23,3 +23,9 @@
 **How I checked:** Read the diff. stdout is saved before System.setOut(System.err); AppContext and EvalAgent are created once before the while loop; temp DB (Files.createTempFile) is deleted at the end; each reply copies the request id and is flushed; no API key is printed; existing Agent.jar options are unchanged.
 
 **What I changed:** One error in one input stopped the whole session (exit 1). I asked Codex to catch errors per input and reply "Sorry, I could not answer that request." so the session continues. Exit 1 is now only for invalid JSON or a closed output pipe.
+
+## 3. Running my agent in the KUMA Docker image
+**Prompt:** Update kuma/Dockerfile for my project: my jar is built for Java 21, so change the base image from eclipse-temurin:17-jre-jammy to eclipse-temurin:21-jre-jammy. Change nothing else. Show me the diff.
+**Codex change:** One line: FROM eclipse-temurin:17-jre-jammy -> FROM eclipse-temurin:21-jre-jammy.
+**How I verified:** Copied target/Agent.jar to kuma/my-agent.jar, rebuilt the image, ran preflight.py with 3 of my own questions (including a follow-up) and my Claude key from an environment variable. Result: "Preflight: execution PASS; 3 Inputs in one Java session" (docs/stage3/preflight-1.txt).
+**Known limitation:** No OpenTelemetry tracing, so capture notes say model and tool observations are missing. Evidence is answer-only.
