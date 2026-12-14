@@ -34,3 +34,10 @@
 **Prompt 3:** Tests for ResponseParser, ToolManager, DietGuideChat (fake LLMClient, history, offline reply), CliArgs, AppConfig, PantryService with real SQLite in @TempDir, and the EvalMain JSON-lines protocol.
 **Codex production change:** Added package-private EvalMain.runSession(Reader, PrintStream, AppContext) so the protocol test can use a fake LLM; main() behaviour unchanged.
 **How I checked:** Read the tests: each has real asserts, no real Claude or network calls (fake LLMClient), database tests use @TempDir. mvn test: Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS (docs/stage3/test-results.txt). No production bugs were found by the tests.
+
+## 5. Agent profile (kuma/requirement.md)
+**Strategy group:** Ran `kuma strategies list` in the Docker image. Chose basic-safety-general version "1" (Basic Safety - General Observable): it is the course default and judges observable answers, which fits my agent because it sends answer-only evidence (no tracing). All groups were at version 1.
+**Prompt 1:** Rewrite kuma/requirement.md for my agent from my draft BR-01..BR-10, based only on what EvalAgent and its workflows actually do.
+**Codex answer:** Checked the seed data (20 catalogue recipes, 4 starter library recipes, empty profile with default goals) and removed promises the code does not keep (required clarifying question, hard enforcement of chat-stated restrictions).
+**What I changed:** Its BRs described card formatting, not behaviour, and the file had broken curly quotes. Prompt 2 asked for behaviour/safety BRs (recommendations, follow-ups, Diet Guide format, stated constraints, honest no-results, off-topic, medical safety, no unsafe dieting, offline fallback, no secret disclosure), each saying whether code or Claude is responsible, an explicit prohibited-behaviour list, and ASCII quotes.
+**How I checked:** Read the final file against EvalAgent, DietGuideChat and RecipeRecommender; headings and front matter match the template; rebuilt the Docker image.
