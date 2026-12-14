@@ -5,3 +5,6 @@ target/
 *.db
 .idea/
 *.iml
+kuma/my-agent.jar
+kuma/java-example/target/
+kuma/catalog.json
