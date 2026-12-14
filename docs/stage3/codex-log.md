@@ -1,0 +1,25 @@
+# Codex log (Stage 3)
+
+## 1. Reading the repository
+**Prompt:** Read this repository and kuma/READ-ME-FIRST.txt, kuma/java-example (EvalMain.java, EvalTrace.java, DemoCalculator.java, pom.xml) and kuma/Dockerfile. Do not change any files yet. Tell me: entry points, session state and data, model configuration, build command and jar, stdout prints that could break JSON, and a short plan for --eval-session.
+
+**Codex answer (summary):**
+- Entry points: AgentMain (Agent.jar main class, runs one task), AppContext (composition root), AppFacade (operations for CLI/UI), DietGuideChat (Diet Guide, keeps chat history), RecipeRecommender (recommendations via AgentController and tools).
+- State: Diet Guide history is in memory in DietGuideChat. Data is SQLite, MEALPLANNER_DB or ~/.mealplanner/mealplanner.db.
+- Model: ClaudeClient, key from ANTHROPIC_API_KEY, model from MEALPLANNER_MODEL (default claude-sonnet-5), 30 s timeout.
+- Build: mvn package gives target/Agent.jar (Main-Class mealplanner.main.AgentMain). KUMA Dockerfile uses Java 17 but the project needs Java 21.
+- Stdout: AgentMain and the CLI print to System.out, so eval mode must keep stdout for JSON only.
+- Plan: add an --eval-session branch in AgentMain, one AppContext, read JSON lines until EOF, one flushed JSON reply per input.
+
+**How I checked:** Opened AgentMain, AppConfig, ClaudeClient, pom.xml and kuma/Dockerfile. They matched.
+**What I accepted/changed:** Accepted. No files were changed.
+**Note:** Codex found the Java 17 vs 21 mismatch in the Dockerfile. I fix it in the Docker step.
+
+## 2. Adding the --eval-session entry point
+**Prompt:** Add a KUMA evaluation mode following kuma/java-example/EvalMain.java and READ-ME-FIRST.txt section 2 (route --eval-session from AgentMain to a new EvalMain; keep stdout for JSON and redirect System.out to stderr; one AppContext with a temporary SQLite DB outside the loop; EvalAgent that sends recipe requests to the recommender and other questions to the Diet Guide, keeping the last 6 messages; one JSON reply per input with the same id; exit 0 on EOF).
+
+**Codex change:** New mealplanner.eval.EvalMain and EvalAgent. AgentMain.main checks --eval-session first; new AgentMain.isRecipeRequest() reuses the existing RECIPE_WORDS list.
+
+**How I checked:** Read the diff. stdout is saved before System.setOut(System.err); AppContext and EvalAgent are created once before the while loop; temp DB (Files.createTempFile) is deleted at the end; each reply copies the request id and is flushed; no API key is printed; existing Agent.jar options are unchanged.
+
+**What I changed:** One error in one input stopped the whole session (exit 1). I asked Codex to catch errors per input and reply "Sorry, I could not answer that request." so the session continues. Exit 1 is now only for invalid JSON or a closed output pipe.

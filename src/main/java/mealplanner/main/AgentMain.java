@@ -70,7 +70,17 @@ public class AgentMain {
             "meal", "dish", "recommend", "suggest", "minutes");
 
     public static void main(String[] args) {
+        if (args.length > 0 && args[0].equals("--eval-session")) {
+            mealplanner.eval.EvalMain.main(args);
+            return;
+        }
         System.exit(run(args));
+    }
+
+    /** Shares the recipe-vs-guide heuristic with the persistent evaluation entry point. */
+    public static boolean isRecipeRequest(String text) {
+        String lower = text == null ? "" : text.toLowerCase(Locale.ROOT);
+        return RECIPE_WORDS.stream().anyMatch(lower::contains);
     }
 
     /** Runs the agent and returns the exit code: 0 done, 1 the task failed, 2 wrong options or file. */
