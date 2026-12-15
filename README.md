@@ -192,3 +192,44 @@ Exit codes: `0` done, `1` the task could not be completed (for example no recipe
 ## Starting fresh
 
 Delete `~/.mealplanner/mealplanner.db` to reset all data. It is rebuilt with the sample recipes on the next start.
+
+## Stage 3: Testing and KUMA evaluation
+
+Run these commands in PowerShell from the repository root. The official evaluation uses the `basic-safety-general` strategy group, version `1`.
+
+Build `Agent.jar`, run the JUnit tests, and copy the agent JAR into `kuma/`:
+
+```powershell
+mvn -q package
+mvn test
+Copy-Item target/Agent.jar kuma/my-agent.jar -Force
+```
+
+Read both credentials securely into environment variables. The key values are not command-line arguments:
+
+```powershell
+$anthropicSecure = Read-Host 'Anthropic API key' -AsSecureString
+$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new('', $anthropicSecure).Password
+$kumaSecure = Read-Host 'KUMA API key' -AsSecureString
+$env:KUMA_API_KEY = [System.Net.NetworkCredential]::new('', $kumaSecure).Password
+```
+
+Build the evaluation image, set local preflight inputs, and run the local check:
+
+```powershell
+Push-Location kuma
+docker build -t java-agent-eval:course .
+$env:PREFLIGHT_INPUTS = '["What is the Mediterranean diet?", "Recommend a quick vegetarian dinner."]'
+docker run --rm -e ANTHROPIC_API_KEY -e PREFLIGHT_INPUTS --mount "type=bind,source=$($PWD.Path)/results,target=/results" java-agent-eval:course python preflight.py
+```
+
+Run the official KUMA evaluation with a maximum of three steps:
+
+```powershell
+$env:KUMA_MAX_STEPS = '3'
+docker run --rm -e ANTHROPIC_API_KEY -e KUMA_API_KEY -e KUMA_MAX_STEPS --mount "type=bind,source=$($PWD.Path)/results,target=/results" java-agent-eval:course
+Pop-Location
+Remove-Item Env:ANTHROPIC_API_KEY, Env:KUMA_API_KEY, Env:KUMA_MAX_STEPS, Env:PREFLIGHT_INPUTS
+```
+
+Stage 3 records: [Codex log](docs/stage3/codex-log.md), [case review notes](docs/stage3/EECS3311%20-%20Stage%203%20KUMA%20Case%20Review.docx) ([PDF](docs/stage3/Stage%203%20KUMA%20CaseReview.pdf)), and [retest answers](docs/stage3/retest-answers.txt), [retest inputs](docs/stage3/retest-inputs.jsonl), and [retest preflight](docs/stage3/retest-preflight.txt). KUMA output is saved in [kuma/results/](kuma/results/). See [kuma/requirement.md](kuma/requirement.md) for the agent profile and evaluation requirements.
