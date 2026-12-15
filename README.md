@@ -1,6 +1,6 @@
 # AI Smart Recipe and Meal Planner
 
-
+- STAGE 3 REPORT: [`stage3-report.pdf`](stage3-report.pdf)
 - Stage 2 report: [`EECS3311 Stage 2 Implementation Report.pdf`](EECS3311%20Stage%202%20Implementation%20Report.pdf)
 - Demo video: https://youtu.be/bQ--vuo2Hz0
 - Standalone agent: [`Agent.jar`](#standalone-agent-agentjar)
