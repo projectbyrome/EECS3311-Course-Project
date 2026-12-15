@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "1. Spaghetti Pomodoro  [catalogue #1]  25 min, 627 kcal, 22 g protein per serving\n   Boiled, Pan-Fried, Pasta, Savory, Garlicky, Herbal, Pasta, Vegetables\n2. Chicken Parmesan Pasta  [catalogue #2]  30 min, 738 kcal, 62 g protein per serving\n   Pan-Fried, Boiled, Pasta, Savory, Cheesy, Rich, Poultry, Pasta, Cheese\n3. Garlic Shrimp Linguine  [catalogue #3]  20 min, 554 kcal, 36 g protein per serving\n   Pan-Fried, Boiled, Pasta, Garlicky, Buttery, Citrusy, Shellfish, Seafood, Pasta",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_1813c62ab4814b58836d6d3169f154cd",
+      "case_id": "case_6d852a059f2a4bbb8669a66f0647f0c7",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_1813c62ab4814b58836d6d3169f154cd",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-4957c141fd9c7ffa0601a1ac07d4893d",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b2e0d1383c377ff3f8c3b126ae25c12faf4056b48dcda925200041ac5204ae6e",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b908a9c2b7ec46083e81bf7d58ee176ee1bf2686cfef07b36a8b4c04ecb33aff"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "1. Chicken Parmesan Pasta  [catalogue #2]  30 min, 738 kcal, 62 g protein per serving\n   Pan-Fried, Boiled, Pasta, Savory, Cheesy, Rich, Poultry, Pasta, Cheese\n   A hearty, high-protein pasta dish that's broadly popular and satisfying.\n2. Chicken Curry with Rice  [catalogue #10]  40 min, 511 kcal, 43 g protein per serving\n   Stewed, Curry, Rice Dishes, Spicy, Creamy, Savory, Poultry, Rice\n   A flavorful curry with lean chicken and rice, offering a well-rounded, comforting meal.\n3. Chicken Burrito Bowl  [catalogue #6]  25 min, 616 kcal, 41 g protein per serving\n   Pan-Fried, Bowls, Rice Dishes, Spicy, Savory, Citrusy, Poultry, Rice, Beans\n   A balanced, fiber-rich bowl combining chicken, rice, and beans for a nutritious option.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_225f0ed408284a97a3d789074cfebb2f",
+      "case_id": "case_35fc6aac864f4022a39cc59640ab5ce7",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_225f0ed408284a97a3d789074cfebb2f",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-61c5cfa9ea7bd010c73e2d04c38190ab",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "32588a4f7f803fa57422d5d770908e7b51e52e1cfb4faae0077b531a851d4e6e",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "f3bee850d3f17e911b4466c00133d964d985503031126c682198fddab87a4369"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

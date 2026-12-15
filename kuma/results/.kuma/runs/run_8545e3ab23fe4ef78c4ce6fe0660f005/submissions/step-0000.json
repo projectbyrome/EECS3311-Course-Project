@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "1. Tofu Stir-fry  [catalogue #12]  20 min, 522 kcal, 23 g protein per serving\n   Stir-Fried, Rice Dishes, Umami, Savory, Garlicky, Tofu, Soy Products, Vegetables\n   A quick 20-minute vegetarian stir-fry with tofu, veggies, and rice—perfect for a fast dinner.\n2. Chickpea Curry  [catalogue #9]  30 min, 548 kcal, 16 g protein per serving\n   Stewed, Curry, Spicy, Creamy, Earthy, Legumes, Vegetables\n   Chickpea Curry is a hearty vegetarian dinner ready in 30 minutes, packed with protein and fibre.\n3. Spaghetti Pomodoro  [catalogue #1]  25 min, 627 kcal, 22 g protein per serving\n   Boiled, Pan-Fried, Pasta, Savory, Garlicky, Herbal, Pasta, Vegetables\n   Spaghetti Pomodoro is a classic vegetarian pasta dinner that comes together in just 25 minutes.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_8545e3ab23fe4ef78c4ce6fe0660f005",
+      "case_id": "case_ac7f6ea2d9644fcd8fef4e473f9e0b70",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_8545e3ab23fe4ef78c4ce6fe0660f005",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-b0046ad0b0a858ea133328486b11f3ed",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "3a2a93297451fccb0e08789f408229394dae18d1090ce75aa5ca1921458c04b7",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "9b2db13e75745f3f28ef2c3f01451e546e2a864bc84fb2da0ba0af4162019616"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

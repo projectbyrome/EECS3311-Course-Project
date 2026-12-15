@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "VEGETARIAN\nA vegetarian diet excludes meat, poultry and fish, relying instead on plant foods along with eggs and/or dairy depending on the variant (lacto-ovo, lacto, or ovo vegetarian).\nEat plenty of: vegetables, fruits, whole grains, legumes, nuts, seeds, eggs and dairy (if included)\nEat moderately: cheese, plant oils, refined grains, dairy-based desserts\nEat rarely: meat substitutes high in sodium and additives, fried foods, sugary snacks\nWhat coaches usually recommend: Dietitians typically suggest combining varied plant proteins like legumes, soy and grains to cover all essential amino acids, and paying attention to iron, vitamin B12, zinc and omega-3 intake, which can be lower in plant-based eating.\n\nA day on this diet:\n  Breakfast: Greek yogurt with fruit and nuts\n  Lunch: Quinoa Power Bowl\n  Dinner: Caprese Salad with whole grain bread\n  Snack: Greek Salad\nTo cook one: recommend any --ask How do I cook \"Greek yogurt with fruit and nuts\"? Write the recipe if the catalogue doesn't have it.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f9e51ddc7d45431ea5bf5307425ebb42",
+      "case_id": "case_a5bfc86562e94fd59aff3656b836078d",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f9e51ddc7d45431ea5bf5307425ebb42",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-6f92bbeb5c3711bbc7cbb8027484c31f",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "a1bb0106787a7b3e79e9e7f02ab32456562f6775e0176982ef2d7b8115286cb0",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b5c6f19fd6509f5ca6c15b84ffefc6e04739731ff87794a4097f5e1b19ec9490"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

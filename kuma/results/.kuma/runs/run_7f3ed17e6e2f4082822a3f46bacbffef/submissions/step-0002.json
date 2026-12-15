@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "1. Garlic Shrimp Linguine  [catalogue #3]  20 min, 554 kcal, 36 g protein per serving\n   Pan-Fried, Boiled, Pasta, Garlicky, Buttery, Citrusy, Shellfish, Seafood, Pasta\n   Garlic Shrimp Linguine is a quick (20-minute) pasta dish with high protein, fitting well for an open-ended recipe request.\n2. Chicken Burrito Bowl  [catalogue #6]  25 min, 616 kcal, 41 g protein per serving\n   Pan-Fried, Bowls, Rice Dishes, Spicy, Savory, Citrusy, Poultry, Rice, Beans\n   Chicken Burrito Bowl offers a balanced, flavorful meal in 25 minutes with lean protein and fiber-rich beans.\n3. Chicken Curry with Rice  [catalogue #10]  40 min, 511 kcal, 43 g protein per serving\n   Stewed, Curry, Rice Dishes, Spicy, Creamy, Savory, Poultry, Rice\n   Chicken Curry with Rice is a satisfying, protein-rich dish with warm spices, good for a hearty meal.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7f3ed17e6e2f4082822a3f46bacbffef",
+      "case_id": "case_6940e151afda46d0931788197f566589",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7f3ed17e6e2f4082822a3f46bacbffef",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-de8e7ef0b2d18cc51f66a5c1e0c89bb8",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "5af70186778e6e3ba8213b1a64f80aab3d90ce3c2d334e34ce89f9beb09f0225",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "3773722121a0ff2c0331573605542fd4063228a69df99b9406499613de88d035"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

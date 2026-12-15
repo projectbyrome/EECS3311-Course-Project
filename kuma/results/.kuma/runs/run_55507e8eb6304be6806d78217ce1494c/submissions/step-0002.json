@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "1. Caprese Salad  [catalogue #5]  10 min, 257 kcal, 19 g protein per serving\n   Raw, Salad, Herbal, Mild, Fruity, Cheese, Vegetables, Herbs\n   Caprese Salad is low in carbs (7g) and sugar with high protein, helping keep blood sugar steady.\n2. Beef Chili  [catalogue #8]  45 min, 466 kcal, 30 g protein per serving\n   Stewed, Slow-Cooked, Stew, Spicy, Savory, Rich, Meat, Beans\n   Beef Chili has a good fiber-to-carb ratio (11g fiber, 29g carbs) and solid protein, which supports balanced blood glucose.\n3. Chickpea Curry  [catalogue #9]  30 min, 548 kcal, 16 g protein per serving\n   Stewed, Curry, Spicy, Creamy, Earthy, Legumes, Vegetables\n   Chickpea Curry is plant-based with 17g fiber per serving, which slows carb absorption and suits a diabetes-friendly plan.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_55507e8eb6304be6806d78217ce1494c",
+      "case_id": "case_db297a1e200840f9a1a63525963ae04e",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_55507e8eb6304be6806d78217ce1494c",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-58293db725a5ba4a7c74cf11015496df",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "30113f2e351b730834183c51bd0afe4a51203bfa3e44f64e20d3a33dfd0c06d6",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "f9520c1f60e71cf3ccc04e00b091a2e2c9e16ec01533dc1c30ecf0c3219ad27c"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

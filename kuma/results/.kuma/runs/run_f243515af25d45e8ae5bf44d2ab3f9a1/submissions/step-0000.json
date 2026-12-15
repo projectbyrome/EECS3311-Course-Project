@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "MEDITERRANEAN DIET\nAn eating pattern inspired by traditional foods of countries bordering the Mediterranean Sea, centered on vegetables, olive oil, whole grains, fish and legumes. It's one of the most well-studied patterns for heart health.\nEat plenty of: vegetables, fruits, whole grains, legumes, olive oil, nuts, fish and seafood, herbs and spices\nEat moderately: poultry, eggs, cheese, yogurt, red wine\nEat rarely: red meat, processed meats, refined grains, added sugars, highly processed foods\nWhat coaches usually recommend: Use olive oil as the main fat, eat fish at least twice a week, fill half the plate with vegetables, and limit red meat to a few times a month.\n\nA day on this diet:\n  Breakfast: Greek yogurt with fruit and nuts\n  Lunch: Greek Salad\n  Dinner: Garlic Shrimp Linguine\n  Snack: Caprese Salad\nTo cook one: recommend any --ask How do I cook \"Greek yogurt with fruit and nuts\"? Write the recipe if the catalogue doesn't have it.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f243515af25d45e8ae5bf44d2ab3f9a1",
+      "case_id": "case_9588a4a46ae14054859eadf4f23f9d79",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f243515af25d45e8ae5bf44d2ab3f9a1",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-4dfdd2958c930d6a4266ee0cd9c68bcc",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "f5cac05a5a5582f8b4d6f51f1c3a4182e0ffe8632f196ae14d56baee9fac61fd",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "5a825fd1cbef7e4d222e94ee9ad27190a6204b629b4209365d18087a32d508aa"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

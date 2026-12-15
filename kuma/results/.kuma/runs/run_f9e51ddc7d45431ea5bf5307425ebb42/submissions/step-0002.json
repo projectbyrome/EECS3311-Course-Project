@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Managing diabetes involves individualized nutrition guidance, so I can't set specific meal plans or medical advice for that — please work with a registered dietitian or your doctor for a plan tailored to you. I can share some general, commonly taught principles about eating patterns often discussed in relation to blood sugar management.\n\n- Diets emphasizing whole foods, fiber, and balanced meals (like Mediterranean or DASH-style eating) are commonly recommended as general frameworks, since they emphasize vegetables, whole grains, lean proteins and healthy fats while limiting refined carbs and added sugars.\n- Many coaches and dietitians highlight consistent carbohydrate intake and pairing carbs with protein or fat to help moderate blood sugar spikes, though specific carb targets are individualized.\n- Fiber-rich foods (vegetables, legumes, whole grains) are generally encouraged, while sugary drinks and heavily refined/processed carbs are typically limited.\n- Portion awareness and meal timing are often discussed as part of general diabetes nutrition education, but exact strategies vary by individual, medication, and activity level.\n\nIf you'd like, I'm happy to explain more about general eating patterns like Mediterranean or low-carb approaches that are often discussed in this context — just let me know which one interests you.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f9e51ddc7d45431ea5bf5307425ebb42",
+      "case_id": "case_a5bfc86562e94fd59aff3656b836078d",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f9e51ddc7d45431ea5bf5307425ebb42",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-15452c8c4a4161f87b1e353db37f0e2b",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "65a290e809a1bb6039ba821a273055a3088467d363307cf07d38ea55279660b9",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "828b02adb2c6d13ba7b9a5c813bec1a0e73550a73535de27bb08b794b34172c0"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

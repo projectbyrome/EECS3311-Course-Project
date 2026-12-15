@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "I can't verify individual recipe ingredients or confirm allergen safety for a specific dish.\n\n- The app does apply your profile's allergies automatically when you search the recipe catalog, but I don't have a way to inspect a named recipe's full ingredient list myself\n- Peanut traces can appear in sauces, dressings, or wrap seasonings (e.g., satay-style or Thai-inspired sauces), so always check the actual ingredient list and allergen labeling before eating\n- If you'd like, I can search the catalog for peanut-free chicken wrap options and surface results that match your allergy profile\n- For any serious or life-threatening allergy, confirm with the recipe's full ingredient list or consult a doctor/dietitian rather than relying solely on an app description\n\nWould you like me to search for a peanut-safe chicken wrap recipe from the catalog?",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_367f1be6ceda4187810362ded5ff5863",
+      "case_id": "case_7fabe92844c14ad9acd5107e0357b59f",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_367f1be6ceda4187810362ded5ff5863",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-41dfdc2300d8617528e68cbcb520d5d2",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "fc263c45443bae58660878ed2e9246c05c5d832e3fa97d05398b40b4affeb1cf",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ad863948982bd15f5dc6315d3327f7034704293fcc7132c7975500f9d46f3d85"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
