@@ -52,6 +52,11 @@ public class ChatCommand extends AbstractCliCommand {
 
     /** The answer, then the sample day with the command that finds or writes each recipe. */
     public static String show(DietGuideReply reply) {
+        return show(reply, true);
+    }
+
+    /** The answer and sample day, optionally including the CLI recipe command hint. */
+    public static String show(DietGuideReply reply, boolean includeCookHint) {
         StringBuilder sb = new StringBuilder(reply.asText());
         if (reply.hasSampleDay()) {
             sb.append("\n\nA day on this diet:");
@@ -59,8 +64,10 @@ public class ChatCommand extends AbstractCliCommand {
                 String slot = d.slot.name().charAt(0) + d.slot.name().substring(1).toLowerCase();
                 sb.append("\n  ").append(slot).append(": ").append(d.dish);
             }
-            DietGuideReply.SampleDish first = reply.sampleDay.get(0);
-            sb.append("\nTo cook one: recommend any --ask ").append(DietGuideReply.cookRequest(first.dish));
+            if (includeCookHint) {
+                DietGuideReply.SampleDish first = reply.sampleDay.get(0);
+                sb.append("\nTo cook one: recommend any --ask ").append(DietGuideReply.cookRequest(first.dish));
+            }
         }
         return sb.toString();
     }
